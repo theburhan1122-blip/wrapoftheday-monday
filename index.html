@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's Wrap of the Day Sunday | Calories Guide</title>
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --primary-color: #db2828; /* Classic Red */
+            --secondary-color: #ffc72c; /* Golden Yellow - used sparingly */
+            --text-dark: #2c3e50;
+            --text-light: #546e7a;
+            --bg-color: #fdfdfd;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: #f4f4f4;
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- MAIN LAYOUT --- */
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            background-color: rgba(219, 40, 40, 0.05);
+        }
+
+        /* --- IMAGE STYLING --- */
+        .featured-image-container {
+            width: 100%;
+            margin: 2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- TABLES --- */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 0 0 1px var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 600px; /* Ensures table doesn't squish too much */
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        td {
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        .note {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-item {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .faq-answer {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- AUTHOR SECTION --- */
+        .author-section {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #fdfdfd;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .author-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .author-details p {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .author-social {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+
+            main {
+                margin: 0;
+                border-radius: 0;
+                padding: 25px;
+                width: 100%;
+                box-shadow: none;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .author-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">WrapGuide<span style="color:var(--text-dark)">UK</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Calories</a></li>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#author">Author</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1>McDonald's Wrap of the Day Sunday: Calories & Nutrition Guide</h1>
+
+        <p>It is Sunday and you are heading to McDonald's for a quick bite. You want to grab the wrap of the day deal but you are not sure which wrap is being served today. This is a common problem, and many customers end up confused at the counter because the wrap changes every day of the week.</p>
+
+        <p>Well, you are in the right place. The <strong>McDonald's wrap of the day Sunday</strong> is the Spicy Veggie Wrap. It is the only plant based option in the weekly wrap rotation, making it a perfect choice for vegetarians and vegans. Below, you will find its full calorie count, nutritional breakdown, ingredients, allergens, pricing, and answers to the most commonly asked questions.</p>
+
+        <!-- Featured Image -->
+        <div class="featured-image-container">
+            <img src="https://wrapofthedaymcdonalds.co.uk/wp-content/uploads/2026/02/The-Spicy-Veggie-One.webp" alt="McDonald's Spicy Veggie Wrap Sunday Deal" class="featured-image">
+        </div>
+
+        <h2>What Is the McDonald's Sunday Wrap?</h2>
+        <p>Every day of the week, <a href="https://www.mcdonalds.com/gb/en-gb.html" target="_blank" rel="nofollow">McDonald's UK</a> offers a different wrap at a discounted price as part of its "Wrap of the Day" deal. On Sundays, the featured wrap is the Spicy Veggie Wrap. It is made with crispy Veggie Dippers, spicy relish, fresh lettuce, tomato slices, and red onion rings, all wrapped in a large soft tortilla.</p>
+
+        <p>If you want to check the full <a href="https://wrapofthedaymcdonalds.co.uk/">McDonald's wrap of the day</a> weekly schedule for 2026 in UK, you can see which wrap is available on every other day too.</p>
+
+        <h2>Nutritional Information for the Spicy Veggie Wrap</h2>
+        <p>The Spicy Veggie Wrap is one of the lightest wraps on the McDonald's menu. At just <strong>365 kcal</strong>, it is a solid option if you are watching your calorie intake. Here is the full nutritional breakdown for 2026.</p>
+
+        <!-- Table 1: Nutrients -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nutrient</th>
+                        <th>Amount Per Wrap</th>
+                        <th>% of Reference Intake*</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Calories</td>
+                        <td>365 kcal</td>
+                        <td>18%</td>
+                    </tr>
+                    <tr>
+                        <td>Protein</td>
+                        <td>8.7 g</td>
+                        <td>17%</td>
+                    </tr>
+                    <tr>
+                        <td>Carbohydrates</td>
+                        <td>59 g</td>
+                        <td>23%</td>
+                    </tr>
+                    <tr>
+                        <td>Of which Sugars</td>
+                        <td>8.6 g</td>
+                        <td>10%</td>
+                    </tr>
+                    <tr>
+                        <td>Fat</td>
+                        <td>8.8 g</td>
+                        <td>13%</td>
+                    </tr>
+                    <tr>
+                        <td>Of which Saturated</td>
+                        <td>1.3 g</td>
+                        <td>6%</td>
+                    </tr>
+                    <tr>
+                        <td>Fibre</td>
+                        <td>7.1 g</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Salt</td>
+                        <td>1.2 g</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td>Energy</td>
+                        <td>1532 kJ</td>
+                        <td>18%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <span class="note">*Based on an average adult reference intake of 2000 kcal per day. The RI for fat is 70 g, carbohydrates 260 g, protein 50 g, and salt 6 g.</span>
+        
+        <p style="margin-top: 15px;"><strong>Note:</strong> These values are for the wrap only. If you order a meal with fries and a drink, the total calorie count will be higher.</p>
+
+        <h2>Ingredient Breakdown with Calories</h2>
+        <p>Each ingredient in the Spicy Veggie Wrap contributes to the overall 365 calories. Here is how the calories are distributed across the individual components.</p>
+
+        <!-- Table 2: Ingredients -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>Calories (kcal)</th>
+                        <th>Energy (kJ)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Large Tortilla Wrap</td>
+                        <td>170</td>
+                        <td>719</td>
+                    </tr>
+                    <tr>
+                        <td>Veggie Dippers</td>
+                        <td>160</td>
+                        <td>670</td>
+                    </tr>
+                    <tr>
+                        <td>Spicy Relish</td>
+                        <td>26</td>
+                        <td>109</td>
+                    </tr>
+                    <tr>
+                        <td>Tomato Slice</td>
+                        <td>3</td>
+                        <td>14</td>
+                    </tr>
+                    <tr>
+                        <td>Red Onion Rings</td>
+                        <td>3</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>Lettuce</td>
+                        <td>2</td>
+                        <td>9</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>As you can see, the tortilla and the Veggie Dippers make up the bulk of the calories. The vegetables and relish add very little to the total count.</p>
+
+        <h2>Does the Sunday Wrap Come in Crispy or Grilled Versions?</h2>
+        <p>This is an important point. Unlike the chicken wraps served from Monday to Saturday, the <strong>McDonald's wrap of the day Sunday</strong> does not come in crispy or grilled versions. It is a veggie wrap, so there is only one version available. The Veggie Dippers inside the wrap are lightly coated and fried, giving them a crispy texture without any chicken involved.</p>
+
+        <p>If you are looking for a weekly schedule of McDonald's wrap in UK that shows which days offer crispy and grilled options, Sunday is the exception. It is a single version wrap made entirely from plant based ingredients.</p>
+
+        <h2>Is the Spicy Veggie Wrap Vegan?</h2>
+        <p>Yes, it is. The Spicy Veggie Wrap does not contain any animal based ingredients. It is also certified as vegan by the <a href="https://en.wikipedia.org/wiki/Vegetarian_Society" target="_blank" rel="nofollow">Vegetarian Society</a>. This makes Sunday a great day for vegan customers to take advantage of the wrap of the day deal.</p>
+
+        <h2>Allergens You Should Know About</h2>
+        <p>Even though this is a plant based wrap, it still contains certain allergens. Here is a clear breakdown.</p>
+        
+        <p><strong>Allergens Present in the Wrap:</strong></p>
+        <ul style="margin-left: 20px; margin-bottom: 15px; color: var(--text-light);">
+            <li>Wheat (contains gluten)</li>
+            <li>Mustard</li>
+        </ul>
+
+        <p><strong>Possible Traces of Allergens:</strong></p>
+        <ul style="margin-left: 20px; margin-bottom: 15px; color: var(--text-light);">
+            <li>Rye (contains gluten)</li>
+            <li>Barley (contains gluten)</li>
+            <li>Sesame</li>
+            <li>Milk</li>
+        </ul>
+
+        <p>The trace allergens may be present because McDonald's staff handle multiple menu items using shared equipment and preparation areas. If you have a severe allergy, it is always best to inform the staff before ordering.</p>
+
+        <h2>Price of the Spicy Veggie Wrap in 2026</h2>
+        <p>McDonald's pricing can vary by location across the UK. Below is the general price range you can expect in 2026.</p>
+
+        <!-- Table 3: Prices -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Price Range (GBP)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Spicy Veggie Wrap Only</td>
+                        <td>£3.79 to £5.29</td>
+                    </tr>
+                    <tr>
+                        <td>Medium Meal (add on)</td>
+                        <td>+£1.20 to £1.90</td>
+                    </tr>
+                    <tr>
+                        <td>Large Meal (add on)</td>
+                        <td>+£2.00 to £2.70</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>The wrap of the day deal offers the best value. If you order the Spicy Veggie Wrap on any day other than Sunday, you will likely pay the full menu price instead of the discounted deal price.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <span class="faq-question">1. What is the McDonald's wrap of the day on Sunday?</span>
+            <div class="faq-answer">The wrap of the day on Sunday is the Spicy Veggie Wrap. It is the only veggie option in the weekly rotation.</div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-question">2. How many calories are in the Sunday wrap?</span>
+            <div class="faq-answer">The Spicy Veggie Wrap contains 365 calories per serving without any meal sides.</div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-question">3. Is the McDonald's Sunday wrap vegan?</span>
+            <div class="faq-answer">Yes. It is fully vegan and certified by the Vegetarian Society.</div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-question">4. Does the Sunday wrap contain gluten?</span>
+            <div class="faq-answer">Yes. The tortilla wrap contains wheat which has gluten. Traces of rye and barley may also be present.</div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-question">5. Can I get the Spicy Veggie Wrap on other days?</span>
+            <div class="faq-answer">Yes, you can order it any day of the week from the regular menu. However, it will only be available at the discounted wrap of the day price on Sunday.</div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-question">6. Is the McDonald's wrap of the day Sunday available all day?</span>
+            <div class="faq-answer">The wrap of the day is typically available during lunch and dinner hours. It is not part of the breakfast menu.</div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-question">7. Does the Sunday wrap come with a meal option?</span>
+            <div class="faq-answer">Yes. You can upgrade to a medium or large meal which includes fries and a drink alongside the wrap.</div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-question">8. Is the Spicy Veggie Wrap healthy?</span>
+            <div class="faq-answer">With 365 calories, only 8.8 g of fat, and 7.1 g of fibre, it is one of the healthier options on the McDonald's menu. It is a good pick if you want something lighter.</div>
+        </div>
+
+        <h2>Final Thoughts</h2>
+        <p>Sunday is the perfect day for plant based eaters to enjoy the McDonald's wrap of the day deal. The Spicy Veggie Wrap is affordable, low in calories, fully vegan, and packed with flavour from the spicy relish and crispy Veggie Dippers. Whether you are vegan or simply looking for a lighter meal, this wrap is worth trying on your next Sunday visit.</p>
+
+        <!-- Author Section -->
+        <section class="author-section" id="author">
+            <div class="author-avatar">ES</div>
+            <div class="author-details">
+                <h3>About the Author: Eleanor Sterling</h3>
+                <p>Eleanor is a London-based food writer and nutritional analyst contributing to major UK food publications. With over 15 years in the culinary industry, she specializes in analyzing high-street food evolution and reviewing plant-based fast food options across the United Kingdom.</p>
+                <div class="author-social">Follow on X: @EleanorSterlingEats</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 WrapGuide UK. All rights reserved.</p>
+        <p>This site is for informational purposes only and is not affiliated with McDonald's Corporation.</p>
+    </footer>
+
+</body>
+</html>
